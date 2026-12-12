@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add to Activity Calendar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #f6f8fa; color: #1f2328; }
+  .card { background: #fff; border-radius: 20px; padding: 28px; max-width: 360px; margin: 16px; box-shadow: 0 2px 12px rgba(0,0,0,.08); text-align: center; }
+  a.btn { display: block; margin-top: 14px; padding: 12px 16px; border-radius: 999px; background: #30a14e; color: #fff; text-decoration: none; font-weight: 600; }
+  a.btn.alt { background: #e8f3ec; color: #1f6f3a; }
+  p { color: #57606a; font-size: 14px; }
+  @media (prefers-color-scheme: dark) { body { background: #0d1117; color: #e6edf3; } .card { background: #161b22; } p { color: #9198a1; } a.btn.alt { background: #1f3a2a; color: #7ee2a0; } }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>Add to Activity Calendar</h2>
+  <p id="msg">Opening the Activity app…</p>
+  <a class="btn" id="open" href="#">Open in Activity</a>
+  <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.ashiqur.activitycalendar">Get the Activity app</a>
+</div>
+<script>
+  // The address is https://tasks.ashiqur.in/add/<packed task>; the app reads the same packed task from activitycalendar://add/<packed task>.
+  var parts = location.pathname.split('/').filter(Boolean);
+  var payload = parts[0] === 'add' && parts[1] ? parts[1] : '';
+  var open = document.getElementById('open');
+  if (payload) {
+    var target = 'activitycalendar://add/' + payload;
+    open.href = target;
+    // On a phone that has the app, Android normally opens it before this page is seen; this is the fallback for browsers that do not.
+    if (/android/i.test(navigator.userAgent)) setTimeout(function () { location.href = target; }, 300);
+    else document.getElementById('msg').textContent = 'Open this link on your Android phone to add the task.';
+  } else {
+    open.style.display = 'none';
+    document.getElementById('msg').textContent = 'This link has no task in it.';
+  }
+</script>
+</body>
+</html>
