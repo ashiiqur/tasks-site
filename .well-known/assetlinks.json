@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.ashiqur.activitycalendar",
+      "sha256_cert_fingerprints": [
+        "BE:7F:E1:B7:95:69:98:11:92:E4:9D:68:63:36:02:F5:69:98:E1:18:62:EC:76:E8:E4:DD:63:7E:D1:B8:A3:1B",
+        "32:75:05:94:F7:53:02:76:6B:83:C4:9E:2C:27:B7:06:63:6B:AA:93:77:61:EA:01:79:5E:62:10:C5:3C:61:7B"
+      ]
+    }
+  }
+]
